@@ -8,15 +8,15 @@
     document.documentElement.dataset.theme = savedTheme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
   </script>
   <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#f4f2ed" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#101615" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f3f1ec" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#121212" media="(prefers-color-scheme: dark)">
   <title>{% if title %}{{ title }} · {% endif %}{{ site.title }}</title>
   <meta name="description" content="{{ description or site.description }}">
   <link rel="canonical" href="{{ site.url }}{{ page.url }}">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
   <meta property="og:title" content="{{ title or site.title }}">
   <meta property="og:description" content="{{ description or site.description }}">
   <meta property="og:type" content="{% if layout == 'post.njk' %}article{% else %}website{% endif %}">
@@ -91,16 +91,17 @@
         const diagram = document.querySelector('.mermaid');
         const source = diagram.textContent;
         const render = () => {
-          const dark = document.documentElement.dataset.theme === 'dark';
+          const css = getComputedStyle(document.documentElement);
+          const v = (name) => css.getPropertyValue(name).trim();
           mermaid.initialize({ startOnLoad: false, theme: 'base', themeVariables: {
-            background: dark ? '#101615' : '#fbf8f2',
-            primaryColor: dark ? '#3a2925' : '#f1ddd6',
-            primaryTextColor: dark ? '#edf0e9' : '#202625',
-            primaryBorderColor: dark ? '#e39a85' : '#a4452d',
-            lineColor: dark ? '#9faaa7' : '#68706d',
-            secondaryColor: dark ? '#26332e' : '#e8eee9',
-            tertiaryColor: dark ? '#202b29' : '#f4f0e8',
-            fontFamily: 'DM Sans, sans-serif'
+            background: v('--surface'),
+            primaryColor: v('--paper'),
+            primaryTextColor: v('--ink'),
+            primaryBorderColor: v('--ink'),
+            lineColor: v('--muted'),
+            secondaryColor: v('--surface'),
+            tertiaryColor: v('--paper'),
+            fontFamily: "'IBM Plex Mono', monospace"
           }});
           diagram.textContent = source;
           mermaid.run({ nodes: [diagram] });
