@@ -28,15 +28,12 @@
   <a class="skip-link" href="#content">Skip to content</a>
   <div class="site-shell">
     <header class="site-header">
-      <a class="brand" href="/" aria-label="{{ site.title }}, home">
-        <span class="brand-mark" aria-hidden="true">TC</span>
-        <span><strong>Thibauld</strong><small>Field notes</small></span>
-      </a>
+      <a class="brand" href="/" aria-label="{{ site.title }}, home"><span class="brand-full" aria-hidden="true">THIBAULD CROONENBORGHS</span><span class="brand-short" aria-hidden="true">THIBAULD C.</span></a>
       <div class="header-actions">
         <nav aria-label="Main navigation">
-          <a href="/posts/"{% if page.url == '/posts/' %} aria-current="page"{% endif %}>Posts</a>
-          <a href="/presentations/"{% if page.url == '/presentations/' or section == 'presentations' %} aria-current="page"{% endif %}>Presentations</a>
-          <a href="/biography/"{% if page.url == '/biography/' %} aria-current="page"{% endif %}>Biography</a>
+          <a href="/posts/"{% if page.url == '/posts/' %} aria-current="page"{% endif %}>Library</a>
+          <a href="/presentations/"{% if page.url == '/presentations/' or section == 'presentations' %} aria-current="page"{% endif %}>Events</a>
+          <a href="/biography/"{% if page.url == '/biography/' %} aria-current="page"{% endif %}>Credits</a>
         </nav>
         <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch color theme">
           <span aria-hidden="true">◐</span>
@@ -47,13 +44,7 @@
     <main id="content">{{ content | safe }}</main>
 
     <footer class="site-footer">
-      <div><strong>{{ site.author }}</strong><p>I write about data platform work: what held up and what did not.</p></div>
-      <div class="footer-links">
-        <a href="{{ site.github }}">GitHub</a>
-        <a href="{{ site.linkedin }}">LinkedIn</a>
-        <a href="{{ site.sessionize }}">Sessionize</a>
-      </div>
-      <small>© {{ currentYear }} · This site uses Markdown and publishes static HTML.</small>
+      <p><a href="{{ site.github }}">GitHub</a> · <a href="{{ site.linkedin }}">LinkedIn</a> · <a href="{{ site.sessionize }}">Sessionize</a> · © {{ currentYear }}</p>
     </footer>
   </div>
 

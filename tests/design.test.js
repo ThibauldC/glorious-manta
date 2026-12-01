@@ -31,6 +31,13 @@ test('no banned patterns in CSS and templates', () => {
   assert.deepEqual(errors, []);
 });
 
+test('no banned markup in templates', () => {
+  for (const f of njkFiles('.')) {
+    const src = readFileSync(f, 'utf8');
+    for (const w of ['eyebrow', 'status-dot', 'signal-card', 'section-number', '→', '↗']) assert.ok(!src.includes(w), `${f}: ${w}`);
+  }
+});
+
 test('lint catches banned items', () => {
   const bad = [
     '--accent: #a4452d;', '.t { box-shadow: 0 1px 2px var(--ink); }', '.t { border-radius: .45rem; }',

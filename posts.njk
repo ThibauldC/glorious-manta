@@ -1,14 +1,13 @@
 ---
 layout: base.njk
-title: Posts
+title: Library
 permalink: /posts/index.html
 description: Technical posts by Thibauld Croonenborghs, sorted by date and tag.
 ---
 <header class="page-header">
-  <div class="eyebrow">Posts / {{ collections.posts | length }} total</div>
-  <h1>Notes</h1>
+  <h1>Library</h1>
   <p>Experiments, fixes, and technical notes from data platform work.</p>
 </header>
 {% set posts = collections.posts %}
 {% include "post-list.njk" %}
-<p class="tag-route">Browse the posts by topic: <a href="/tags/">see all tags →</a></p>
+<p class="tag-route">Browse the posts by topic: <a href="/tags/">see all tags</a></p>
