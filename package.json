@@ -5,6 +5,7 @@
   "scripts": {
     "build": "eleventy",
     "start": "eleventy --serve",
+    "visuals:cabinet": "node scripts/render-cabinet.mjs",
     "test": "node --test \"tests/*.test.js\""
   },
   "devDependencies": {
