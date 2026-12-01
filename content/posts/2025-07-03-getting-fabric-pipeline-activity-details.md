@@ -4,6 +4,7 @@ author: thibauldc
 date: 2025-07-03 19:00:00
 categories: [Microsoft Fabric, Fabric pipelines]
 tags: [microsoft, fabric, pipelines, python]     # TAG names should always be lowercase
+difficulty: Normal
 ---
 Sometimes you need a quick overview of pipeline run statistics: how long activities are running, the amount of data being copied, activity success or failure, and any error messages. Visualizing this data over time in a dashboard can be particularly useful.
 

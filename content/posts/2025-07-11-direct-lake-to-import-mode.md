@@ -4,6 +4,7 @@ author: thibauldc
 date: 2025-07-11 17:00:00
 categories: [Microsoft Fabric, Direct Lake]
 tags: [microsoft, fabric, powerbi, powershell]
+difficulty: Normal
 ---
 Sometimes you have created a Direct Lake model on Microsoft Fabric which is already pretty detailed with lots of tables and relationships. You have also maybe already built reports on top of this Direct Lake model. Instead of manually recreating the semantic model in Import mode and rebinding the reports to the new model you can do it (semi-)programmatically.
 
