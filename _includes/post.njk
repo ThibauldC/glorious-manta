@@ -3,8 +3,7 @@ layout: base.njk
 ---
 <article class="article">
   <header class="article-header">
-    <a class="back-link" href="/posts/">← All posts</a>
-    <div class="eyebrow">{% if categories %}{{ categories[0] }}{% else %}Post{% endif %}</div>
+    <a class="back-link" href="/posts/">Library</a>
     <h1>{{ title }}</h1>
     <div class="article-byline">
       <time datetime="{{ date | htmlDate }}">{{ date | readableDate }}</time><span aria-hidden="true">·</span><span>{{ site.author }}</span>
@@ -14,6 +13,6 @@ layout: base.njk
   <div class="prose">{{ content | safe }}</div>
   <footer class="article-footer">
     <p>Questions or comments?</p>
-    <a href="{{ site.linkedin }}">Discuss it on LinkedIn <span aria-hidden="true">↗</span></a>
+    <a href="{{ site.linkedin }}">Discuss it on LinkedIn</a>
   </footer>
 </article>

@@ -1,49 +1,11 @@
 ---
 layout: base.njk
-description: Notes on Microsoft Fabric, Spark, Python, and modern data platforms.
 ---
-<section class="hero">
-  <div class="hero-copy">
-    <div class="eyebrow"><span class="status-dot"></span> Notes from a data geek</div>
-    <h1>Technical notes<br><em>from data platform work</em></h1>
-    <p>Stuff I bumped into and practical notes on Microsoft Azure, data platforms, Spark, Python, and general data stuff.</p>
-    <div class="hero-actions">
-      <a class="button primary" href="/posts/">Read the posts <span aria-hidden="true">→</span></a>
-      <a class="button" href="/presentations/">See the talks</a>
-    </div>
-  </div>
-  {% set topics = collections.posts | topicCounts %}
-  {% set allTopics = collections.posts | allTags %}
-  <div class="signal-card">
-    <div class="signal-top"><span>TOPICS</span><span class="live">{{ collections.posts | length }} POSTS</span></div>
-    <div class="signal-visual" aria-label="Blog topics ranked by number of posts">
-      {% for topic in topics %}
-      <a class="topic-column tag-{{ topic.name | slug }}" href="/tags/#{{ topic.name | slug }}" title="{{ topic.name }}: {{ topic.count }} posts">
-        <strong>{{ topic.count }}</strong>
-        <span class="topic-bar" style="--h:{{ topic.percentage }}%"></span>
-        <small>{{ topic.name }}</small>
-      </a>
-      {% endfor %}
-    </div>
-    <dl>
-      <div><dt>Top topics</dt><dd>{{ topics[0].name }} · {{ topics[1].name }}</dd></div>
-      <div><dt>Posts</dt><dd>{{ collections.posts | length }} posts</dd></div>
-      <div><dt>Tags</dt><dd>{{ allTopics | length }} tags</dd></div>
-    </dl>
-  </div>
-</section>
-
-<section class="section-heading">
-  <div><span class="section-number">01</span><h2>Latest notes</h2></div>
-  <a href="/tags/">Browse by tag →</a>
-</section>
-{% set posts = collections.posts %}
-{% include "post-list.njk" %}
-
-<section class="split-callout">
-  <div><span class="section-number">02 / SPEAKING</span><h2>Talks, with the<br>working material.</h2></div>
-  <div>
-    <p>Past talks given at user groups or conferences</p>
-    <a class="text-link" href="/presentations/">See the presentations <span aria-hidden="true">↗</span></a>
-  </div>
-</section>
+<h1 class="marquee">THIBAULD CROONENBORGHS</h1>
+<p class="index-lead">{{ site.description }}</p>
+<ol class="index-list">
+{% for post in collections.posts %}{% if loop.index <= 5 %}
+  <li><a href="{{ post.url }}">{{ post.data.title }}</a><time datetime="{{ post.date | htmlDate }}">{{ post.date | readableDate }}</time></li>{% endif %}
+{% endfor %}
+</ol>
+<p>Play <a href="/spark-ui/">The Spark detective</a>.</p>
