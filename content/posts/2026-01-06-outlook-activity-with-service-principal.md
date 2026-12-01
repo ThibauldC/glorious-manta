@@ -4,6 +4,7 @@ author: thibauldc
 date: 2026-01-06 19:00:00
 categories: [Microsoft Fabric, Fabric pipelines, Python]
 tags: [microsoft, fabric, pipelines, python]
+difficulty: Normal
 ---
 
 When using a **service principal** to create and manage Microsoft Fabric items, that service principal becomes the **owner** of those items. While this works well for most scenarios, it introduces a limitation when working with **Fabric Pipelines** that use the **Outlook** or **Teams** activities.

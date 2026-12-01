@@ -4,6 +4,7 @@ author: thibauldc
 date: 2025-12-03 19:00:00
 categories: [Microsoft Fabric, Python]
 tags: [microsoft, fabric, python]
+difficulty: Hard
 ---
 When you deploy and run Fabric items with a **service principal** (recommended for ownership and automation), the notebook “submitter” becomes the service principal. That’s great for governance, but it can surface confusing **401/403** errors when using `semantic-link` (sempy), especially in the default standard Python notebook environment.
 

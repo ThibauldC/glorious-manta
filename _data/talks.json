@@ -1,0 +1,11 @@
+[
+  {
+    "title": "The Spark detective",
+    "genre": "Apache Spark",
+    "summary": "Use the Spark UI and History Server to investigate slow Spark jobs. The talk covers symptoms, stages, skew, shuffle, and executor imbalance.",
+    "playable": "/spark-ui/",
+    "slides": "https://github.com/ThibauldC/spark-ui-detective/releases",
+    "venue": null,
+    "date": null
+  }
+]

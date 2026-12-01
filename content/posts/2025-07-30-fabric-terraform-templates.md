@@ -4,6 +4,7 @@ author: thibauldc
 date: 2025-07-30 17:00:00
 categories: [Infrastructure As Code, Terraform]
 tags: [microsoft, fabric, terraform, IaC]
+difficulty: Hard
 ---
 The Terraform provider for Microsoft Fabric provides a convenient way to spin up resources in Microsoft Fabric. For a lot of resources you can provide an item definition to set some extra configurations when spinning up the resource.
 

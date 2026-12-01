@@ -1,4 +1,6 @@
+import { readFileSync } from "node:fs";
 import MarkdownIt from "markdown-it";
+import { cartridge, formatNumber, genre, numberPosts, playtime } from "./scripts/content-model.js";
 
 export default function (config) {
   const markdown = new MarkdownIt({
@@ -30,6 +32,22 @@ export default function (config) {
       .sort((a, b) => b.date - a.date),
   );
 
+  config.addCollection("cartridges", (collection) => {
+    const posts = collection.getFilteredByGlob("./content/posts/*.md");
+    const numbers = numberPosts(posts);
+    return [...posts]
+      .sort((a, b) => b.date - a.date)
+      .map((post) =>
+        cartridge(
+          { url: post.url, data: post.data, inputPath: post.inputPath, source: readFileSync(post.inputPath, "utf8") },
+          numbers.get(post.inputPath),
+        ),
+      );
+  });
+
+  config.addFilter("playtime", playtime);
+  config.addFilter("genre", genre);
+  config.addFilter("postNumber", formatNumber);
   config.addFilter("readableDate", (value) =>
     new Intl.DateTimeFormat("en-GB", {
       day: "numeric",
