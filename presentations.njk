@@ -8,10 +8,14 @@ description: Talks and Slidev decks by Thibauld Croonenborghs.
   <h1>Events</h1>
   <p>Slides and interactive examples from conference sessions.</p>
 </header>
-<article class="deck">
-  <h2>The Spark detective</h2>
-  <p>Use the Spark UI and History Server to investigate slow Spark jobs. The talk covers symptoms, stages, skew, shuffle, and executor imbalance.</p>
-  <p><a href="/spark-ui/">Play the detective game</a></p>
-  <p><a href="https://github.com/ThibauldC/spark-ui-detective/releases">Download slides (PDF or ZIP with videos)</a></p>
-</article>
-<aside class="speaker-note"><p>For abstracts, upcoming sessions, and speaker details, visit my <a href="{{ site.sessionize }}">Sessionize profile</a>.</p></aside>
+<div class="events">
+{% for t in talks %}
+  <article>
+    <h2>{{ t.title }}</h2>
+    {% if t.date or t.venue %}<p class="when">{% if t.date %}<time datetime="{{ t.date }}">{{ t.date | readableDate }}</time>{% endif %}{% if t.date and t.venue %} · {% endif %}{% if t.venue %}{{ t.venue }}{% endif %}</p>{% endif %}
+    <p>{{ t.summary }}</p>
+    <p class="links">{% if t.playable %}<a href="{{ t.playable }}">Play</a>{% endif %}{% if t.slides %}<a href="{{ t.slides }}">Slides</a>{% endif %}</p>
+  </article>
+{% endfor %}
+</div>
+<p>Upcoming talks are on <a href="{{ site.sessionize }}">Sessionize</a>.</p>

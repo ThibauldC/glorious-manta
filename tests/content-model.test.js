@@ -55,7 +55,7 @@ test("formatNumber pads to two digits", () => {
 test("cartridge has exactly the eight keys", () => {
   const post = { url: "/posts/x/", inputPath: "x.md", source: words(5), data: { title: "T", date: new Date("2025-01-01"), categories: ["G"], difficulty: "Normal" } };
   const c = cartridge(post, 3);
-  assert.deepEqual(Object.keys(c).sort(), ["date", "difficulty", "genre", "number", "patched", "playtime", "title", "url"]);
+  assert.deepEqual(Object.keys(c).sort(), ["date", "difficulty", "genre", "number", "patched", "playtime", "tags", "title", "url"]);
   assert.equal(c.patched, null);
   assert.equal(c.number, 3);
   assert.ok(cartridge({ ...post, data: { ...post.data, patched: "2026-11-02" } }, 3).patched instanceof Date);
@@ -81,4 +81,11 @@ test("postSlug drops the date prefix", async () => {
   const { postSlug } = await import("../scripts/content-model.js");
   assert.equal(postSlug("2025-07-11-direct-lake"), "direct-lake");
   assert.equal(postSlug("no-date"), "no-date");
+});
+
+test("metaLine skips missing parts", async () => {
+  const { metaLine } = await import("../scripts/content-model.js");
+  const c = { genre: "Spark", difficulty: "Hard", playtime: 5, patched: new Date("2025-01-02") };
+  assert.equal(metaLine(c), "Genre Spark · Difficulty Hard · Playtime 5 min · Patched 2 Jan 2025");
+  assert.equal(metaLine({ ...c, genre: null, patched: null }), "Difficulty Hard · Playtime 5 min");
 });

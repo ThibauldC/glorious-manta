@@ -8,7 +8,7 @@ layout: base.njk
     <h1>{{ title }}</h1>
     {% for c in collections.cartridges %}{% if c.url == page.url %}<div class="cartridge">
       {% cartridgeLabel c %}
-      <p class="cartridge-meta">{% if c.genre %}Genre {{ c.genre }} · {% endif %}Difficulty {{ c.difficulty }} · Playtime {{ c.playtime }} min{% if c.patched %} · Patched {{ c.patched | readableDate }}{% endif %}</p>
+      <p class="cartridge-meta">{{ c | metaLine }}</p>
     </div>{% endif %}{% endfor %}
     </div>
     <div class="article-byline">

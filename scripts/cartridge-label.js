@@ -51,7 +51,8 @@ export function labelLayout(c, noSplit = false) {
   const { w, h } = VIEW;
   const { size, lines } = fitTitle(c.title, TITLE_BOX, MAX_SIZE, noSplit);
   const runs = [];
-  if (c.number != null) runs.push({ x: TITLE_BOX.x, y: 32, size: 14, font: "mono", text: formatNumber(c.number) });
+  const top = c.number != null ? formatNumber(c.number) : c.badge;
+  if (top) runs.push({ x: TITLE_BOX.x, y: 32, size: 14, font: "mono", text: top });
   lines.forEach((text, i) =>
     runs.push({ x: TITLE_BOX.x, y: +(TITLE_BOX.y + size * 0.85 + i * size * LEADING).toFixed(1), size, font: "display", text }));
   const bottom = [c.genre, c.difficulty].filter(Boolean);
@@ -62,15 +63,16 @@ export function labelLayout(c, noSplit = false) {
 
 export function cartridgeLabel(c) {
   const { w, h } = VIEW;
-  const num = formatNumber(c.number);
+  const num = c.number != null ? formatNumber(c.number) : c.badge;
   const { runs } = labelLayout(c);
+  const top = c.number != null || c.badge;
   const mono = (r) => `<text x="${r.x}" y="${r.y}" font-size="${r.size}" fill="currentColor" style="font-family:var(--mono)">${escapeXml(r.text)}</text>`;
   const display = runs.filter((r) => r.font === "display");
   const tspans = display.map((r) => `<tspan x="${r.x}" y="${r.y}">${escapeXml(r.text)}</tspan>`).join("");
-  const label = escapeXml(`Cartridge ${num}: ${c.title}`);
+  const label = escapeXml(num ? `Cartridge ${num}: ${c.title}` : `Cartridge: ${c.title}`);
   return `<svg class="cartridge-label" role="img" aria-label="${label}" viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg">` +
-    `<rect x="4" y="4" width="${w - 8}" height="${h - 8}" stroke="currentColor" stroke-width="8" style="fill:var(--paper)"/>` +
-    `${mono(runs[0])}` +
+    `<rect x="4" y="4" width="${w - 8}" height="${h - 8}" stroke="currentColor" stroke-width="8" style="fill:var(--label-bg, var(--paper))"/>` +
+    `${top ? mono(runs[0]) : ""}` +
     `<text font-size="${display[0].size}" font-weight="800" fill="currentColor" style="font-family:var(--display)">${tspans}</text>` +
-    `${runs.filter((r) => r.font === "mono").slice(1).map(mono).join("")}</svg>`;
+    `${runs.filter((r) => r.font === "mono").slice(top ? 1 : 0).map(mono).join("")}</svg>`;
 }

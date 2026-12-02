@@ -2,12 +2,48 @@
 layout: base.njk
 title: Library
 permalink: /posts/index.html
-description: Technical posts by Thibauld Croonenborghs, sorted by date and tag.
+description: Technical posts by Thibauld Croonenborghs, newest first.
 ---
+{% set genres = collections.cartridges | facets("genre") %}
+{% set difficulties = collections.cartridges | facets("difficulty") %}
 <header class="page-header">
   <h1>Library</h1>
   <p>Experiments, fixes, and technical notes from data platform work.</p>
 </header>
-{% set posts = collections.posts %}
-{% include "post-list.njk" %}
-<p class="tag-route">Browse the posts by topic: <a href="/tags/">see all tags</a></p>
+<div class="library-page">
+  <div class="filters">
+    <fieldset>
+      <legend>Genre</legend>
+      <label><input type="radio" name="genre" id="genre-all" checked> All</label>
+      {% for g in genres %}<label><input type="radio" name="genre" id="genre-{{ g | slug }}"> {{ g }}</label>{% endfor %}
+    </fieldset>
+    <fieldset>
+      <legend>Difficulty</legend>
+      <label><input type="radio" name="difficulty" id="difficulty-all" checked> All</label>
+      {% for d in difficulties %}<label><input type="radio" name="difficulty" id="difficulty-{{ d | slug }}"> {{ d }}</label>{% endfor %}
+    </fieldset>
+  </div>
+  <style>
+  {% for g in genres %}.library-page:has(#genre-{{ g | slug }}:checked) .cart:not([data-genre="{{ g | slug }}"]) { display: none; }
+  {% endfor %}{% for d in difficulties %}.library-page:has(#difficulty-{{ d | slug }}:checked) .cart:not([data-difficulty="{{ d | slug }}"]) { display: none; }
+  {% endfor %}
+  </style>
+  <ol class="library">
+  {% for t in talks %}{% if t.playable %}
+    <li><a class="cart" href="{{ t.playable }}" data-genre="{{ t.genre | slug }}" data-difficulty="">
+      <span aria-hidden="true">{% cartridgeLabel { title: t.title, genre: t.genre, badge: "PLAYABLE" } %}</span>
+      <h2>{{ t.title }}</h2>
+      <p>Genre {{ t.genre }} · PLAYABLE</p>
+    </a></li>
+  {% endif %}{% endfor %}
+  {% for c in collections.cartridges %}
+    <li><a class="cart" href="{{ c.url }}" data-genre="{{ c.genre | slug }}" data-difficulty="{{ c.difficulty | slug }}">
+      <span aria-hidden="true">{% cartridgeLabel c %}</span>
+      <h2>{{ c.title }}</h2>
+      <p>{{ c | metaLine }}</p>
+    </a></li>
+  {% endfor %}
+  </ol>
+</div>
+<p>Browse the posts by topic: <a href="/tags/">see all tags</a></p>
+<script type="module" src="/js/library.js"></script>

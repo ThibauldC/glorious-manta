@@ -34,9 +34,10 @@ them in that order after `npm ci`.
 | `eleventy.config.js` | markdown setup, passthrough copy, collections, filters |
 | `_data/site.json` | site title, URLs, profile links |
 | `_includes/base.njk` | the HTML shell: head, header, footer, theme toggle, Mermaid loader |
-| `_includes/post.njk`, `post-list.njk` | post page and post list partials |
+| `_includes/post.njk` | post page partial |
 | `index.njk`, `posts.njk`, `presentations.njk`, `tags.njk`, `biography.njk`, `404.njk` | pages |
 | `content/posts/*.md` | the posts; `posts.11tydata.js` sets layout and permalinks |
+| `public/js/` | small browser ES modules (Library `j`/`k` keys) |
 | `public/` | copied verbatim to the site root (CSS, images, standalone visuals) |
 | `sparkui/` | the Spark UI Detective game, mounted at `/spark-ui/`; has its own README |
 | `_includes/visuals/`, `scripts/`, `tests/` | generated visuals: source, generator, tests |

@@ -46,3 +46,9 @@ test("labelLayout runs match the rendered label", async () => {
   assert.deepEqual(runs.filter((r) => r.font === "display").map((r) => r.text), ["HELLO", "WORLD"]);
   assert.ok(runs.every((r) => r.y <= VIEW.h));
 });
+
+test("badge label shows PLAYABLE without a number", () => {
+  const svg = cartridgeLabel({ title: "Hi", genre: "Spark", badge: "PLAYABLE" });
+  assert.ok(svg.includes(">PLAYABLE<"));
+  assert.match(svg, /aria-label="Cartridge PLAYABLE: Hi"/);
+});
