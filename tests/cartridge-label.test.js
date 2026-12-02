@@ -38,3 +38,11 @@ test("no colour literals", () => {
   assert.deepEqual(lint("x.svg", cartridgeLabel({ ...base, title: longest })), []);
   assert.ok(!/#[0-9a-f]{3,8}\b|rgb|hsl/i.test(cartridgeLabel(base)));
 });
+
+test("labelLayout runs match the rendered label", async () => {
+  const { labelLayout, VIEW } = await import("../scripts/cartridge-label.js");
+  const { runs } = labelLayout({ title: "Hello world", number: 3, genre: "G", difficulty: "Normal" });
+  assert.equal(runs[0].text, "No. 03");
+  assert.deepEqual(runs.filter((r) => r.font === "display").map((r) => r.text), ["HELLO", "WORLD"]);
+  assert.ok(runs.every((r) => r.y <= VIEW.h));
+});
