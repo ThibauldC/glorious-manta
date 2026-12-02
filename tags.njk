@@ -5,14 +5,11 @@ permalink: /tags/index.html
 description: Browse posts by topic.
 ---
 <header class="page-header compact"><h1>Topics</h1><p>Find related posts by topic.</p></header>
-<div class="tag-cloud">
-{% for tag in collections.posts | allTags %}<a class="tag-{{ tag | slug }}" href="#{{ tag | slug }}">{{ tag }}</a>{% endfor %}
-</div>
-<div class="tag-sections">
+<div class="tag-index">
 {% for tag in collections.posts | allTags %}
-  <section id="{{ tag | slug }}" class="tag-section">
+  <section id="{{ tag | slug }}">
     <h2>{{ tag }}</h2>
-    <ul>{% for post in collections.posts %}{% if tag in post.data.tags %}<li><a href="{{ post.url }}">{{ post.data.title }}</a><time datetime="{{ post.date | htmlDate }}">{{ post.date | readableDate }}</time></li>{% endif %}{% endfor %}</ul>
+    <ul>{% for c in collections.cartridges %}{% if tag in c.tags %}<li><a href="{{ c.url }}">{{ c.title }}</a><span>{{ c | metaLine }}</span></li>{% endif %}{% endfor %}</ul>
   </section>
 {% endfor %}
 </div>

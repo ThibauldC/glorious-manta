@@ -55,5 +55,20 @@ export function cartridge({ url, data, inputPath, source }, number) {
     number,
     date: data.date,
     patched,
+    tags: data.tags ?? [],
   };
 }
+
+// "Genre X · Difficulty Y · Playtime N min · Patched D"; missing parts are skipped.
+export function metaLine(c) {
+  const fmt = (d) => new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(new Date(d));
+  return [
+    c.genre && `Genre ${c.genre}`,
+    c.difficulty && `Difficulty ${c.difficulty}`,
+    c.playtime != null && `Playtime ${c.playtime} min`,
+    c.patched && `Patched ${fmt(c.patched)}`,
+  ].filter(Boolean).join(" · ");
+}
+
+// Sorted unique non-empty values of a key, for the Library filters.
+export const facets = (items, key) => [...new Set(items.map((i) => i[key]).filter(Boolean))].sort();
