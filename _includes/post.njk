@@ -4,7 +4,13 @@ layout: base.njk
 <article class="article">
   <header class="article-header">
     <a class="back-link" href="/posts/">Library</a>
+    <div class="article-head">
     <h1>{{ title }}</h1>
+    {% for c in collections.cartridges %}{% if c.url == page.url %}<div class="cartridge">
+      {% cartridgeLabel c %}
+      <p class="cartridge-meta">{% if c.genre %}Genre {{ c.genre }} · {% endif %}Difficulty {{ c.difficulty }} · Playtime {{ c.playtime }} min{% if c.patched %} · Patched {{ c.patched | readableDate }}{% endif %}</p>
+    </div>{% endif %}{% endfor %}
+    </div>
     <div class="article-byline">
       <time datetime="{{ date | htmlDate }}">{{ date | readableDate }}</time><span aria-hidden="true">·</span><span>{{ site.author }}</span>
     </div>

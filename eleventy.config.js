@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import MarkdownIt from "markdown-it";
+import { cartridgeLabel } from "./scripts/cartridge-label.js";
 import { cartridge, formatNumber, genre, numberPosts, playtime } from "./scripts/content-model.js";
 
 export default function (config) {
@@ -45,6 +46,7 @@ export default function (config) {
       );
   });
 
+  config.addShortcode("cartridgeLabel", cartridgeLabel);
   config.addFilter("playtime", playtime);
   config.addFilter("genre", genre);
   config.addFilter("postNumber", formatNumber);
