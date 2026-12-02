@@ -2,6 +2,9 @@
 export const DIFFICULTIES = ["Tutorial", "Normal", "Hard"];
 const WORDS_PER_MINUTE = 230;
 
+// File slug without its YYYY-MM-DD- prefix; drives permalinks and OG image names.
+export const postSlug = (fileSlug) => fileSlug.replace(/^\d{4}-\d{2}-\d{2}-/, "");
+
 export function playtime(source) {
   const text = String(source)
     .replace(/^---\r?\n[\s\S]*?\r?\n---[ \t]*(\r?\n|$)/, "")

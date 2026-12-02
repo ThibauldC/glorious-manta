@@ -5,11 +5,15 @@
   "scripts": {
     "build": "eleventy",
     "start": "eleventy --serve",
+    "visuals:og": "node scripts/render-og.mjs",
     "visuals:cabinet": "node scripts/render-cabinet.mjs",
     "test": "node --test \"tests/*.test.js\""
   },
   "devDependencies": {
     "@11ty/eleventy": "3.1.6",
-    "markdown-it": "14.3.0"
+    "@resvg/resvg-js": "2.6.2",
+    "gray-matter": "4.0.3",
+    "markdown-it": "14.3.0",
+    "opentype.js": "2.0.0"
   }
 }

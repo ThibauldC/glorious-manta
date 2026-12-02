@@ -76,3 +76,9 @@ test("talks.json has the Spark detective with null venue and date", () => {
   assert.equal(talks[0].venue, null);
   assert.equal(talks[0].date, null);
 });
+
+test("postSlug drops the date prefix", async () => {
+  const { postSlug } = await import("../scripts/content-model.js");
+  assert.equal(postSlug("2025-07-11-direct-lake"), "direct-lake");
+  assert.equal(postSlug("no-date"), "no-date");
+});
