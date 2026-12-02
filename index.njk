@@ -1,11 +1,24 @@
 ---
 layout: base.njk
 ---
-<h1 class="marquee">THIBAULD CROONENBORGHS</h1>
-<p class="index-lead">{{ site.description }}</p>
+<div class="home-hero">
+  <div class="home-hero-text">
+    <h1 class="marquee">THIBAULD CROONENBORGHS</h1>
+    <p class="index-lead">{{ site.description }}</p>
+    <h2 class="player-select-title">Player select</h2>
+    <ul class="player-select">
+{% for p in playerSelect %}      <li><a href="{{ p.url }}">{{ p.label }}</a></li>
+{% endfor %}    </ul>
+  </div>
+  <div class="cabinet-frame" data-drop-start-x="{{ cabinet.coinDrop.start.x }}" data-drop-start-y="{{ cabinet.coinDrop.start.y }}" data-drop-end-x="{{ cabinet.coinDrop.end.x }}" data-drop-end-y="{{ cabinet.coinDrop.end.y }}" data-drop-ms="{{ cabinet.coinDrop.durationMs }}" data-view-w="520" data-view-h="800">
+    {% include "cabinet/cabinet.svg" %}
+    {% include "cabinet/screen.njk" %}
+    <button class="coin-btn" id="coin-btn" type="button" aria-label="Insert coin" hidden style="left: {{ cabinet.coinSlot.x + cabinet.coinSlot.w / 2 }}%; top: {{ cabinet.coinSlot.y + cabinet.coinSlot.h / 2 }}%;"></button>
+  </div>
+</div>
 <ol class="index-list">
 {% for post in collections.posts %}{% if loop.index <= 5 %}
   <li><a href="{{ post.url }}">{{ post.data.title }}</a><time datetime="{{ post.date | htmlDate }}">{{ post.date | readableDate }}</time></li>{% endif %}
 {% endfor %}
 </ol>
-<p>Play <a href="/spark-ui/">The Spark detective</a>.</p>
+<script type="module" src="/js/cabinet.js"></script>
