@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="tv-screen" viewBox="{{ playstation.viewBox }}" focusable="false">
+<g transform="{{ playstation.screen.transform }}" class="crt-text">
+<g id="screen-title" aria-hidden="true" hidden>
+<text x="160" y="104" text-anchor="middle" font-size="30" letter-spacing="2">THIBAULD C.</text>
+<text class="press-start" x="160" y="158" text-anchor="middle" font-size="17" letter-spacing="4">PRESS START</text>
+</g>
+<g id="screen-menu">
+<text x="160" y="46" text-anchor="middle" font-size="16" letter-spacing="3" aria-hidden="true">MAIN MENU</text>
+<text id="screen-cursor" x="62" y="{{ 96 }}" font-size="17" aria-hidden="true">&gt;</text>
+{% for m in mainMenu %}<a href="{{ m.url }}"><rect class="menu-box" x="84" y="{{ 74 + loop.index0 * 46 }}" width="152" height="34"/><text x="160" y="{{ 96 + loop.index0 * 46 }}" text-anchor="middle" font-size="17" letter-spacing="3">{{ m.label | upper }}</text></a>
+{% endfor %}</g>
+</g>
+</svg>
