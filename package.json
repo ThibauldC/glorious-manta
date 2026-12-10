@@ -6,7 +6,7 @@
     "build": "eleventy",
     "start": "eleventy --serve",
     "visuals:og": "node scripts/render-og.mjs",
-    "visuals:cabinet": "node scripts/render-cabinet.mjs",
+    "visuals:playstation": "node scripts/render-playstation.mjs",
     "test": "node --test \"tests/*.test.js\""
   },
   "devDependencies": {
