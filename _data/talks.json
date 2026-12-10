@@ -7,5 +7,13 @@
     "slides": "https://github.com/ThibauldC/spark-ui-detective/releases",
     "venue": null,
     "date": null
+  },
+  {
+    "title": "Positioning Microsoft Fabric in Azure Architectures",
+    "genre": "Microsoft Fabric",
+    "summary": "A practical mental model for Azure architects: what belongs in Fabric, what belongs in Azure, and how governed data products tie them together.",
+    "slides": "https://github.com/ThibauldC/positioning-fabric/releases/download/v1/fabric-azure-architects.pdf",
+    "venue": null,
+    "date": null
   }
 ]
