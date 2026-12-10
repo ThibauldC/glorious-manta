@@ -1,13 +1,13 @@
 ---
 layout: base.njk
-title: Library
+title: Posts
 permalink: /posts/index.html
 description: Technical posts by Thibauld Croonenborghs, newest first.
 ---
 {% set genres = collections.cartridges | facets("genre") %}
 {% set difficulties = collections.cartridges | facets("difficulty") %}
 <header class="page-header">
-  <h1>Library</h1>
+  <h1>Posts</h1>
   <p>Experiments, fixes, and technical notes from data platform work.</p>
 </header>
 <div class="library-page">
