@@ -1,0 +1,5 @@
+[
+  { "label": "Posts", "url": "/posts/" },
+  { "label": "Talks", "url": "/presentations/" },
+  { "label": "Credits", "url": "/biography/" }
+]

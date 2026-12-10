@@ -5,20 +5,14 @@ layout: base.njk
   <div class="home-hero-text">
     <h1 class="marquee">THIBAULD CROONENBORGHS</h1>
     <p class="index-lead">{{ site.description }}</p>
-    <h2 class="player-select-title">Player select</h2>
-    <ul class="player-select">
-{% for p in playerSelect %}      <li><a href="{{ p.url }}">{{ p.label }}</a></li>
-{% endfor %}    </ul>
   </div>
-  <div class="cabinet-frame" data-drop-start-x="{{ cabinet.coinDrop.start.x }}" data-drop-start-y="{{ cabinet.coinDrop.start.y }}" data-drop-end-x="{{ cabinet.coinDrop.end.x }}" data-drop-end-y="{{ cabinet.coinDrop.end.y }}" data-drop-ms="{{ cabinet.coinDrop.durationMs }}" data-view-w="520" data-view-h="800">
-    {% include "cabinet/cabinet.svg" %}
-    {% include "cabinet/screen.njk" %}
-    <button class="coin-btn" id="coin-btn" type="button" aria-label="Insert coin" hidden style="left: {{ cabinet.coinSlot.x + cabinet.coinSlot.w / 2 }}%; top: {{ cabinet.coinSlot.y + cabinet.coinSlot.h / 2 }}%;"></button>
+  <div class="tv-set">
+    <div class="tv-frame" data-press-dx="{{ playstation.press.dx }}" data-press-dy="{{ playstation.press.dy }}" style="aspect-ratio: {{ playstation.viewBox | replace('0 0 ', '') | replace(' ', ' / ') }};">
+      {% include "playstation/playstation.svg" %}
+      {% include "playstation/screen.njk" %}
+      <button class="power-btn" id="power-btn" type="button" aria-label="Press start: the POWER button on the PlayStation" hidden style="left: {{ playstation.power.x + playstation.power.w / 2 }}%; top: {{ playstation.power.y + playstation.power.h / 2 }}%;"></button>
+    </div>
+    <p class="tv-hint" id="tv-hint" hidden>Press POWER on the console to start.</p>
   </div>
 </div>
-<ol class="index-list">
-{% for post in collections.posts %}{% if loop.index <= 5 %}
-  <li><a href="{{ post.url }}">{{ post.data.title }}</a><time datetime="{{ post.date | htmlDate }}">{{ post.date | readableDate }}</time></li>{% endif %}
-{% endfor %}
-</ol>
-<script type="module" src="/js/cabinet.js"></script>
+<script type="module" src="/js/playstation.js"></script>
