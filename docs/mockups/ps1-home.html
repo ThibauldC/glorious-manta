@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mockup: PS1 + TV homepage</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper:#f3f1ec; --surface:#faf9f6; --ink:#141414; --ink-2:#3a3a3a; --muted:#6e6d69; --line:#cfccc5;
+  --crt:#151515; --crt-ink:#ecebe6;
+  --cab-1:#faf9f6; --cab-2:#d9d6cf; --cab-3:#9c9a94; --cab-4:#3a3a3a;
+}
+* { box-sizing:border-box; margin:0; }
+body { width:1600px; background:var(--paper); color:var(--ink); font-family:"Source Serif 4", Georgia, serif; }
+header { display:flex; justify-content:space-between; align-items:center; padding:28px 80px; border-bottom:1px solid var(--line);
+  font:500 14px "IBM Plex Mono", monospace; letter-spacing:.04em; text-transform:uppercase; }
+header nav { display:flex; gap:32px; align-items:center; }
+header .toggle { width:18px; height:18px; border:2px solid var(--ink); }
+.hero { display:grid; grid-template-columns: 520px 1fr; gap:40px; padding:72px 80px 40px; align-items:center; }
+h1 { font:800 104px/.9 "Big Shoulders Display", sans-serif; text-transform:uppercase; letter-spacing:-.01em; }
+.lead { margin-top:28px; font-size:20px; line-height:1.6; color:var(--ink-2); max-width:30ch; }
+.plain { margin-top:32px; padding:0; list-style:none; font:500 15px "IBM Plex Mono", monospace; display:flex; gap:24px; }
+.plain a { color:var(--ink); }
+.stage { text-align:center; }
+.stage svg { width:100%; height:auto; display:block; }
+.press { display:inline-block; margin-top:8px; padding:14px 28px; border:2px solid var(--ink); background:var(--ink); color:var(--paper);
+  font:500 18px "IBM Plex Mono", monospace; letter-spacing:.2em; }
+.hint { margin-top:12px; font:400 13px "IBM Plex Mono", monospace; color:var(--muted); }
+.states { border-top:1px solid var(--line); margin:40px 80px 0; padding:40px 0 72px; display:grid; grid-template-columns:repeat(3,1fr); gap:40px; }
+.states h2 { font:800 40px/1 "Big Shoulders Display", sans-serif; text-transform:uppercase; margin-top:12px; }
+.states p { font:400 13px/1.6 "IBM Plex Mono", monospace; color:var(--muted); margin-top:8px; }
+.states svg { width:100%; height:auto; display:block; }
+svg .o { stroke:var(--ink); stroke-width:1.3; stroke-linejoin:round; vector-effect:non-scaling-stroke; }
+svg .crt-t { fill:var(--crt-ink); font-family:"IBM Plex Mono", monospace; font-weight:500; text-shadow:0 0 6px rgba(236,235,230,.45); }
+</style>
+</head>
+<body>
+<header><span>Thibauld Croonenborghs</span><nav><span>Posts</span><span>Talks</span><span>Credits</span><span class="toggle"></span></nav></header>
+
+<section class="hero">
+  <div>
+    <h1>Thibauld Croonenborghs</h1>
+    <p class="lead">Data platforms, Microsoft Fabric, Spark and Azure. Posts, talks and the occasional game.</p>
+  </div>
+  <div class="stage">
+    <div id="hero"></div>
+    <p class="hint">Press the big button on the console. Keyboard: Enter.</p>
+  </div>
+</section>
+
+<section class="states">
+  <div><div id="s1"></div><h2>Title</h2><p>The TV is on with a blinking PRESS START. Pressing the big front-left button on the PS1 (or Enter) opens the menu; the power light comes on.</p></div>
+  <div><div id="s2"></div><h2>Menu</h2><p>Posts, Talks, Credits, only on the glass. D-pad or arrow keys move the cursor, X or Enter opens. Click an item to go straight there.</p></div>
+  <div><div id="s3"></div><h2>Loading</h2><p>A short NOW LOADING beat, then the page. Reduced motion skips it.</p></div>
+</section>
+
+<script>
+// Screen content lives in a 320x240 box.
+const screens = {
+  off: `<rect width="320" height="240" fill="var(--crt)"/>
+        <path d="M24 30 Q90 14 150 22" stroke="var(--crt-ink)" stroke-opacity=".18" stroke-width="6" fill="none" stroke-linecap="round"/>
+        <path d="M24 48 Q50 40 74 40" stroke="var(--crt-ink)" stroke-opacity=".12" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <text class="crt-t" x="160" y="112" text-anchor="middle" font-size="28" letter-spacing="2">THIBAULD C.</text>
+        <text class="crt-t" x="160" y="166" text-anchor="middle" font-size="16" letter-spacing="4">PRESS START</text>`,
+  loading: `<rect width="320" height="240" fill="var(--crt)"/>
+        <text class="crt-t" x="160" y="112" text-anchor="middle" font-size="24" letter-spacing="3">TALKS</text>
+        <rect x="90" y="134" width="140" height="10" fill="none" stroke="var(--crt-ink)" stroke-width="1.5"/>
+        <rect x="92" y="136" width="84" height="6" fill="var(--crt-ink)"/>
+        <text class="crt-t" x="300" y="222" text-anchor="end" font-size="11" letter-spacing="2">NOW LOADING</text>`,
+  boot: `<rect width="320" height="240" fill="var(--crt-ink)"/>
+        <g transform="translate(160 92)">
+          <path d="M0 -42 L42 0 L0 0 Z" fill="var(--ink)"/><path d="M42 0 L0 42 L0 0 Z" fill="var(--cab-3)"/>
+          <path d="M0 42 L-42 0 L0 0 Z" fill="var(--ink-2)"/><path d="M-42 0 L0 -42 L0 0 Z" fill="var(--cab-2)"/>
+        </g>
+        <text x="160" y="172" text-anchor="middle" font-family="IBM Plex Mono" font-weight="500" font-size="15" fill="var(--ink)" letter-spacing="1">Thibauld</text>
+        <text x="160" y="192" text-anchor="middle" font-family="IBM Plex Mono" font-size="11" fill="var(--ink-2)" letter-spacing="1">Computer Entertainment</text>`,
+  menu: `<rect width="320" height="240" fill="var(--crt)"/>
+        <text class="crt-t" x="160" y="44" text-anchor="middle" font-size="15" letter-spacing="3">MAIN MENU</text>
+        <rect x="80" y="66" width="160" height="34" fill="var(--crt-ink)"/>
+        <text x="160" y="89" text-anchor="middle" font-family="IBM Plex Mono" font-weight="500" font-size="15" fill="var(--crt)" letter-spacing="3">POSTS</text>
+        <text class="crt-t" x="62" y="89" font-size="15">&gt;</text>
+        <rect x="80" y="112" width="160" height="34" fill="none" stroke="var(--crt-ink)" stroke-width="1.5"/>
+        <text class="crt-t" x="160" y="135" text-anchor="middle" font-size="15" letter-spacing="3">TALKS</text>
+        <rect x="80" y="158" width="160" height="34" fill="none" stroke="var(--crt-ink)" stroke-width="1.5"/>
+        <text class="crt-t" x="160" y="181" text-anchor="middle" font-size="15" letter-spacing="3">CREDITS</text>
+        <text class="crt-t" x="160" y="220" text-anchor="middle" font-size="9" letter-spacing="1" opacity=".7">X SELECT    START BACK</text>`,
+};
+
+function scene(screen, led, callout) {
+  // floor-plane transform: u right, v away from viewer (oblique 0.6 / -0.4)
+  const floor = (e, f) => `matrix(1 0 0.6 -0.4 ${e} ${f})`;
+  return `<svg viewBox="0 0 860 610" aria-hidden="true">
+  <line x1="0" y1="440" x2="860" y2="440" stroke="var(--line)" stroke-width="1.3"/>
+  <!-- low TV stand -->
+  <path class="o" d="M160 390 L620 390 L668 358 L208 358 Z" fill="var(--cab-1)"/>
+  <path class="o" d="M620 390 L668 358 L668 418 L620 450 Z" fill="var(--cab-3)"/>
+  <rect class="o" x="160" y="390" width="460" height="60" fill="var(--cab-2)"/>
+
+  <!-- TV: tapered rear housing -->
+  <path class="o" d="M249 69 L559 69 L660 10 L400 10 Z" fill="var(--cab-1)"/>
+  <path class="o" d="M559 69 L660 10 L660 210 L559 329 Z" fill="var(--cab-3)"/>
+  <!-- TV: front box -->
+  <path class="o" d="M180 40 L580 40 L604 24 L204 24 Z" fill="var(--cab-1)"/>
+  <path class="o" d="M580 40 L604 24 L604 374 L580 390 Z" fill="var(--cab-3)"/>
+  <rect class="o" x="180" y="40" width="400" height="350" fill="var(--cab-2)"/>
+  <rect class="o" x="203" y="63" width="354" height="250" rx="20" fill="var(--cab-3)"/>
+  <svg x="215" y="75" width="330" height="226" viewBox="0 0 320 240" preserveAspectRatio="none">
+    <defs><clipPath id="g${scene.n = (scene.n||0)+1}"><rect width="320" height="240" rx="16"/></clipPath></defs>
+    <g clip-path="url(#g${scene.n})">${screen}</g>
+  </svg>
+  <rect class="o" x="215" y="75" width="330" height="226" rx="16" fill="none"/>
+  <!-- TV: control strip -->
+  <rect class="o" x="206" y="336" width="34" height="16" fill="var(--cab-1)"/>
+  <circle class="o" cx="256" cy="344" r="4" fill="${led ? 'var(--ink)' : 'var(--cab-1)'}"/>
+  <text x="206" y="372" font-family="IBM Plex Mono" font-size="10" fill="var(--ink-2)" letter-spacing="1">TC-14</text>
+  ${Array.from({length:14},(_,i)=>`<line class="o" x1="${430+i*8}" y1="334" x2="${430+i*8}" y2="370"/>`).join('')}
+
+  <!-- AV cable -->
+  <path class="o" d="M470 470 C 560 470, 650 440, 640 300" fill="none" stroke-width="2.5"/>
+
+  <!-- PS1, on the floor -->
+  <g transform="translate(-130 62)">
+  <path class="o" d="M260 448 L520 448 L628 376 L368 376 Z" fill="var(--cab-1)"/>
+  <path class="o" d="M520 448 L628 376 L628 406 L520 478 Z" fill="var(--cab-3)"/>
+  <rect class="o" x="260" y="448" width="260" height="30" fill="var(--cab-2)"/>
+  <line class="o" x1="260" y1="462" x2="520" y2="462"/>
+  <rect class="o" x="282" y="466" width="26" height="8" fill="var(--cab-4)"/>
+  <rect class="o" x="322" y="466" width="26" height="8" fill="var(--cab-4)"/>
+  <rect class="o" x="284" y="452" width="22" height="5" fill="var(--cab-4)"/>
+  <rect class="o" x="324" y="452" width="22" height="5" fill="var(--cab-4)"/>
+  <g transform="${floor(260,448)}">
+    <circle class="o" cx="132" cy="100" r="72" fill="var(--cab-2)"/>
+    <circle class="o" cx="132" cy="100" r="62" fill="var(--cab-1)"/>
+    <circle class="o" cx="132" cy="100" r="9" fill="var(--cab-2)"/>
+    <circle class="o" cx="30" cy="30" r="19" fill="var(--cab-2)"/>
+    <circle class="o" cx="30" cy="30" r="14" fill="var(--cab-1)"/>
+    <circle class="o" cx="58" cy="14" r="3.5" fill="${led ? 'var(--ink)' : 'var(--cab-2)'}"/>
+    <circle class="o" cx="30" cy="78" r="9" fill="var(--cab-2)"/>
+    <circle class="o" cx="232" cy="30" r="19" fill="var(--cab-2)"/>
+    <circle class="o" cx="232" cy="30" r="14" fill="var(--cab-1)"/>
+  </g>
+  </g>
+
+  <!-- controller cable -->
+  <path class="o" d="M165 532 C 200 600, 420 600, 480 588" fill="none" stroke-width="2"/>
+  <!-- controller -->
+  <g transform="matrix(1.6 0 0.96 -0.64 470 590)">
+    <path class="o" fill="var(--cab-2)" d="M22 60 L112 60 Q132 60 132 42 L127 8 Q123 -2 112 2 L96 20 L38 20 L22 2 Q11 -2 7 8 L2 42 Q2 60 22 60 Z"/>
+    <path class="o" fill="var(--cab-4)" d="M24 30 h8 v8 h8 v8 h-8 v8 h-8 v-8 h-8 v-8 h8 Z"/>
+    <circle class="o" cx="110" cy="54" r="5" fill="var(--cab-1)"/>
+    <circle class="o" cx="110" cy="30" r="5" fill="var(--cab-1)"/>
+    <circle class="o" cx="98" cy="42" r="5" fill="var(--cab-1)"/>
+    <circle class="o" cx="122" cy="42" r="5" fill="var(--cab-1)"/>
+    <rect class="o" x="54" y="38" width="10" height="5" fill="var(--cab-4)"/>
+    <rect class="o" x="70" y="38" width="10" height="5" fill="var(--cab-4)"/>
+  </g>
+  ${callout ? `<ellipse cx="178" cy="498" rx="30" ry="14" fill="none" stroke="var(--ink)" stroke-width="2" stroke-dasharray="4 3"/>
+  <line x1="152" y1="506" x2="70" y2="560" stroke="var(--ink)" stroke-width="1.3"/>
+  <text x="66" y="580" text-anchor="middle" font-family="IBM Plex Mono" font-weight="500" font-size="16" fill="var(--ink)" letter-spacing="2">START</text>` : ''}
+</svg>`;
+}
+document.getElementById('hero').innerHTML = scene(screens.off, false, true);
+document.getElementById('s1').innerHTML = scene(screens.off, false, true);
+document.getElementById('s2').innerHTML = scene(screens.menu, true);
+document.getElementById('s3').innerHTML = scene(screens.loading, true);
+</script>
+</body>
+</html>
