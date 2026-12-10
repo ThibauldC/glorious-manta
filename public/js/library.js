@@ -1,4 +1,4 @@
-// Library keyboard: j/k move focus between visible cartridges. Enter works because each is a real link.
+// Posts keyboard: j/k move focus between visible cartridges. Enter works because each is a real link.
 export function nextIndex(current, count, step) {
   if (count <= 0) return -1;
   if (current < 0) return step > 0 ? 0 : count - 1;

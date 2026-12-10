@@ -70,5 +70,5 @@ export function metaLine(c) {
   ].filter(Boolean).join(" · ");
 }
 
-// Sorted unique non-empty values of a key, for the Library filters.
+// Sorted unique non-empty values of a key, for the Posts filters.
 export const facets = (items, key) => [...new Set(items.map((i) => i[key]).filter(Boolean))].sort();
