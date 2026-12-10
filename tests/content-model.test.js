@@ -71,10 +71,11 @@ test("every real post has a valid difficulty", () => {
 
 test("talks.json has the Spark detective with null venue and date", () => {
   const talks = JSON.parse(readFileSync("_data/talks.json", "utf8"));
-  assert.equal(talks.length, 1);
-  assert.equal(talks[0].playable, "/spark-ui/");
-  assert.equal(talks[0].venue, null);
-  assert.equal(talks[0].date, null);
+  const spark = talks.filter((t) => t.playable);
+  assert.equal(spark.length, 1);
+  assert.equal(spark[0].playable, "/spark-ui/");
+  assert.equal(spark[0].venue, null);
+  assert.equal(spark[0].date, null);
 });
 
 test("postSlug drops the date prefix", async () => {
