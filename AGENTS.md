@@ -8,7 +8,7 @@ Context for any coding agent working in this repository. Read this file first, t
 Thibauld Croonenborghs' personal site: technical posts on data platforms (Microsoft Fabric,
 Spark, Azure, Python) and conference talks. Static Eleventy 3 site, Nunjucks templates,
 markdown-it, no client-side framework. Deployed as static assets on Cloudflare
-(`wrangler.jsonc` serves `_site/`).
+(`wrangler.jsonc` serves `_site/`), with a small Worker that only runs on the honeypot paths.
 
 The site is being redesigned into a **games room** concept: monochrome, typographic, with an
 original PlayStation hooked up to a CRT television on the homepage. `DESIGN.md` is the source of truth for every visual
@@ -40,6 +40,7 @@ them in that order after `npm ci`.
 | `content/posts/*.md` | the posts; `posts.11tydata.js` sets layout and permalinks |
 | `public/js/` | small browser ES modules (Posts `j`/`k` keys, homepage PlayStation) |
 | `public/` | copied verbatim to the site root (CSS, images, standalone visuals) |
+| `worker/`, `migrations/` | the bot honeypot: a Cloudflare Worker that logs trap paths to D1. `worker/rooms.js` also feeds `backroom.njk` |
 | `sparkui/` | the Spark UI Detective game, mounted at `/spark-ui/`; has its own README |
 | `_includes/visuals/`, `scripts/`, `tests/` | generated visuals: source, generator, tests |
 

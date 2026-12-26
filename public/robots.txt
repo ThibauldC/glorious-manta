@@ -1,0 +1,8 @@
+# Welcome. Everything on this site is open to crawlers, except the back room.
+# Visits to this file and to the back room are logged as an experiment in which bots
+# follow the rules: time, path, user agent, network, country and a keyed hash of the
+# address. Rows are deleted after 30 days.
+
+User-agent: *
+Disallow: /backroom/
+Disallow: /backroom/ledger/

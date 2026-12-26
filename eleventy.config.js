@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import MarkdownIt from "markdown-it";
 import { cartridgeLabel } from "./scripts/cartridge-label.js";
 import { cartridge, facets, formatNumber, genre, metaLine, numberPosts, playtime } from "./scripts/content-model.js";
+import { rooms } from "./worker/rooms.js";
 
 export default function (config) {
   const markdown = new MarkdownIt({
@@ -17,6 +18,7 @@ export default function (config) {
 
   config.setLibrary("md", markdown);
   config.addGlobalData("currentYear", () => new Date().getFullYear());
+  config.addGlobalData("rooms", rooms);
   config.addPassthroughCopy({
     public: ".",
     "sparkui/app.js": "spark-ui/app.js",

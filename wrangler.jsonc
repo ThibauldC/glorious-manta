@@ -1,7 +1,23 @@
 {
   "name": "glorious-manta",
   "compatibility_date": "2026-08-21",
+  "main": "worker/index.js",
   "assets": {
-    "directory": "./_site"
-  }
+    "directory": "./_site",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    // Only the traps run the Worker; everything else, 404s included, is served straight from
+    // assets. A path that is not listed here is never logged, whatever worker/visits.js says.
+    "run_worker_first": [
+      "/robots.txt",
+      "/backroom", "/backroom/*",
+      "/.env*", "/*/.env*", "/.git*", "/*/.git*", "/.aws*", "/.ssh*", "/.svn*", "/.vscode*",
+      "/wp-*", "/*/wp-*", "/phpmyadmin*",
+      "/*.php", "/*.asp", "/*.aspx", "/*.jsp", "/*.cgi", "/*.sql", "/*.bak"
+    ]
+  },
+  "d1_databases": [
+    { "binding": "DB", "database_name": "glorious-manta-honeypot", "migrations_dir": "migrations" }
+  ],
+  "triggers": { "crons": ["17 */6 * * *"] }
 }

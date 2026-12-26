@@ -125,6 +125,7 @@ nav a:hover { text-decoration: underline; }
 .not-found h1 { font-size: clamp(3rem, 7vw, 6rem); }
 .not-found p { margin-bottom: 2rem; color: var(--muted); }
 .site-footer { margin-top: 6rem; padding: 2rem 0; border-top: 1px solid var(--line); }
+.trapdoor { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; pointer-events: none; }  /* for bots only, see worker/ */
 .site-footer p { margin: 0; font: .75rem/1.6 var(--mono); }
 
 /* Dark mode: code follows --surface, not the light-mode --ink block. */
@@ -208,3 +209,7 @@ nav a:hover { text-decoration: underline; }
 .tv-hint[hidden] { display: none; }
 @media (prefers-reduced-motion: reduce) { .press-start { animation: none; } }
 @media (max-width: 800px) { .home-hero { grid-template-columns: 1fr; } }
+
+/* Back room */
+.room { margin-inline: 0; padding-bottom: var(--s5); }
+.room .room-note { margin-top: var(--s6); color: var(--muted); font: .76rem/1.6 var(--mono); }
