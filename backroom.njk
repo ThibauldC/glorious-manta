@@ -1,0 +1,22 @@
+---
+layout: base.njk
+pagination:
+  data: rooms
+  size: 1
+  alias: room
+permalink: "/backroom/{{ room.slug }}index.html"
+noindex: true
+description: A small text adventure behind the games room.
+eleventyComputed:
+  title: "{{ room.title }}"
+---
+<section class="page-header compact"><h1>{{ room.title }}</h1></section>
+<div class="room prose">
+  {% for line in room.text %}<p>{{ line }}</p>
+  {% endfor %}
+  <ul>
+    {% for link in room.links %}<li><a href="/backroom/{{ link.to }}" rel="nofollow">{{ link.label }}</a></li>
+    {% endfor %}
+  </ul>
+  <p class="room-note">The back room is an experiment in how bots behave. Visits here are logged: time, path, user agent, network, country and a keyed hash of the address. Rows are deleted after 30 days. <a href="/">Leave the back room</a></p>
+</div>

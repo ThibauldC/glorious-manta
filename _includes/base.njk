@@ -12,6 +12,7 @@
   <meta name="theme-color" content="#121212" media="(prefers-color-scheme: dark)">
   <title>{% if title %}{{ title }} · {% endif %}{{ site.title }}</title>
   <meta name="description" content="{{ description or site.description }}">
+  {% if noindex %}<meta name="robots" content="noindex, nofollow">{% endif %}
   <link rel="canonical" href="{{ site.url }}{{ page.url }}">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -50,6 +51,7 @@
 
     <footer class="site-footer">
       <p><a href="{{ site.github }}">GitHub</a> · <a href="{{ site.linkedin }}">LinkedIn</a> · <a href="{{ site.sessionize }}">Sessionize</a> · © {{ currentYear }}</p>
+      <a class="trapdoor" href="/backroom/" rel="nofollow" tabindex="-1" aria-hidden="true">Back room</a>
     </footer>
   </div>
 

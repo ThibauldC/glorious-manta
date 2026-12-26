@@ -123,6 +123,10 @@ back, lights the indicator and opens the menu; pressing it again switches back t
 The homepage has no other links to Posts, Talks or Credits: the header nav carries them on
 every page, and with JavaScript off the TV shows the menu from the start.
 
+**The back room.** The bot honeypot's text adventure at `/backroom/`: a plain page title, a few
+lines of prose and a list of underlined links, with the logging notice in mono underneath.
+No figure, no terminal look. The only link to it is hidden from people and assistive technology.
+
 ## Motion
 
 Exactly three moving things:
