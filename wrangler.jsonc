@@ -17,7 +17,7 @@
     ]
   },
   "d1_databases": [
-    { "binding": "DB", "database_name": "glorious-manta-honeypot", "migrations_dir": "migrations" }
+    { "binding": "DB", "database_name": "glorious-manta-honeypot", "migrations_dir": "migrations", "database_id": "352ce1a3-d7df-431d-88c8-be115fa3cd75" }
   ],
   "triggers": { "crons": ["17 */6 * * *"] }
 }
