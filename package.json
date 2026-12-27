@@ -8,6 +8,7 @@
     "visuals:og": "node scripts/render-og.mjs",
     "visuals:playstation": "node scripts/render-playstation.mjs",
     "honeypot:report": "npx wrangler@4.177.0 d1 execute glorious-manta-honeypot --remote --command \"SELECT * FROM scoreboard\"",
+    "dashboard:deploy": "npx wrangler@4.177.0 deploy --config dashboard/wrangler.jsonc",
     "test": "node --test \"tests/*.test.js\""
   },
   "devDependencies": {

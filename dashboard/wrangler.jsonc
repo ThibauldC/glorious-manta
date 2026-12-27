@@ -1,0 +1,13 @@
+{
+  "name": "glorious-manta-dashboard",
+  "compatibility_date": "2026-08-21",
+  "main": "index.js",
+  "workers_dev": true,
+  "preview_urls": false,
+  // The same database the site's Worker writes to. Its migrations belong to the root wrangler.jsonc.
+  "d1_databases": [
+    { "binding": "DB", "database_name": "glorious-manta-honeypot" }
+  ],
+  // Local development only: the identity `wrangler dev` pretends Cloudflare Access verified.
+  "access": { "dev": { "aud": "local", "identity": { "email": "dev@example.com" } } }
+}

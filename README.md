@@ -66,3 +66,24 @@ openssl rand -hex 32 | npx wrangler@4.177.0 secret put HASH_SECRET
 ```
 
 Read the results with `npm run honeypot:report`.
+
+## The dashboard (private)
+
+`dashboard/` is a second Worker, `glorious-manta-dashboard`, that shows the honeypot log. It reads
+the same D1 database and is not part of the site build. Cloudflare Access handles the login, and
+until Access is on, the Worker answers every request with 403.
+
+Set up once:
+
+1. Run `npx wrangler@4.177.0 d1 list` and copy the `uuid` of `glorious-manta-honeypot`. Add it as
+   `"database_id"` next to `database_name` in `dashboard/wrangler.jsonc`.
+2. Run `npm run dashboard:deploy`. It prints the address:
+   `https://glorious-manta-dashboard.<your-subdomain>.workers.dev`. It should say "Closed".
+3. In the Cloudflare dashboard, go to **Workers & Pages**, open **glorious-manta-dashboard** and
+   its **Access** tab. Select **Protect this Worker behind Access**, then **All traffic**.
+4. Choose the **Cloudflare account** policy, which admits members of your Cloudflare account, and
+   select **Apply Access**. Do not use the email domain policy with a public domain such as
+   gmail.com: it admits everyone with an address there.
+5. Open the address, sign in, and check that a private browser window gets the login page.
+
+Merging to `main` does not update this Worker: run `npm run dashboard:deploy` after changing it.
