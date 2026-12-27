@@ -1,26 +1,14 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { DatabaseSync } from "node:sqlite";
 import { FEEDS, identify, inRange, parseFeed, parseIp, verify } from "../worker/bots.js";
 import { ROOT, rooms, stageOf } from "../worker/rooms.js";
 import { cutoff, trapOf, visitorHash } from "../worker/visits.js";
 import worker, { logVisit } from "../worker/index.js";
+import { database } from "./helpers/d1.js";
 
 const NOW = new Date("2026-12-26T10:00:00Z");
 const GPT = "Mozilla/5.0; compatible; GPTBot/1.2; +https://openai.com/gptbot";
-
-// The real migration in an in-memory SQLite, behind the part of the D1 API the Worker uses.
-function database() {
-  const sqlite = new DatabaseSync(":memory:");
-  sqlite.exec(readFileSync("migrations/0001_honeypot.sql", "utf8"));
-  const prepare = (sql, args = []) => ({
-    bind: (...values) => prepare(sql, values),
-    run: async () => sqlite.prepare(sql).run(...args),
-    first: async () => sqlite.prepare(sql).get(...args) ?? null,
-  });
-  return { sqlite, prepare };
-}
 
 const visit = (path, ua = GPT, ip = "192.0.2.7") =>
   new Request(`https://example.com${path}`, { headers: { "user-agent": ua, "cf-connecting-ip": ip } });

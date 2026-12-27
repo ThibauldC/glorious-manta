@@ -41,6 +41,7 @@ them in that order after `npm ci`.
 | `public/js/` | small browser ES modules (Posts `j`/`k` keys, homepage PlayStation) |
 | `public/` | copied verbatim to the site root (CSS, images, standalone visuals) |
 | `worker/`, `migrations/` | the bot honeypot: a Cloudflare Worker that logs trap paths to D1. `worker/rooms.js` also feeds `backroom.njk` |
+| `dashboard/` | the private honeypot dashboard: a second Worker with its own `wrangler.jsonc`, behind Cloudflare Access |
 | `sparkui/` | the Spark UI Detective game, mounted at `/spark-ui/`; has its own README |
 | `_includes/visuals/`, `scripts/`, `tests/` | generated visuals: source, generator, tests |
 
